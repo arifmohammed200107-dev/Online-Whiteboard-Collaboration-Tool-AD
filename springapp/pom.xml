@@ -61,6 +61,12 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
 <artifactId>spring-boot-starter-security</artifactId>
 </dependency>
 
+<!-- Spring WebSocket -->
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-websocket</artifactId>
+</dependency>
+
 <!-- MySQL -->
 <dependency>
 <groupId>mysql</groupId>
@@ -68,11 +74,11 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
 <scope>runtime</scope>
 </dependency>
 
-<!-- Swagger -->
+<!-- SpringDoc OpenAPI -->
 <dependency>
-<groupId>io.springfox</groupId>
-<artifactId>springfox-boot-starter</artifactId>
-<version>3.0.0</version>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-ui</artifactId>
+    <version>1.7.0</version>
 </dependency>
 
 <!-- Lombok -->

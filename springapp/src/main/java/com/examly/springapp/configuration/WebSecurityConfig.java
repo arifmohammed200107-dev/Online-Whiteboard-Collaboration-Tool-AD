@@ -14,7 +14,7 @@ import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
@@ -40,7 +40,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
+        return new BCryptPasswordEncoder();
     }
 
     @Bean
@@ -64,12 +64,20 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 // Public APIs
                 .antMatchers(
                         "/authenticate",
+                        "/api/auth/**",
                         "/api/sessions/**",
                         "/swagger-ui/**",
-                        "/swagger-resources/**",
+                        "/swagger-ui.html",
                         "/v3/api-docs/**",
-                        "/webjars/**")
+                        "/swagger-resources/**",
+                        "/webjars/**",
+                        "/configuration/**",
+                        "/error",
+                        "/ws/**")
                 .permitAll()
+
+                // Admin APIs
+                .antMatchers("/api/admin/**").hasRole("ADMIN")
 
                 // Any future APIs will require JWT
                 .anyRequest()
@@ -85,8 +93,11 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         web.ignoring().antMatchers(
                 "/v2/api-docs",
                 "/swagger-ui/**",
+                "/swagger-ui.html",
+                "/v3/api-docs/**",
                 "/swagger-resources/**",
                 "/webjars/**",
-                "/v3/api-docs/**");
+                "/configuration/**",
+                "/error");
     }
 }
